@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обсерватория — прототип пульта</title>
+<!-- Прототип грузит НАСТОЯЩИЙ код пульта: main.js и styles.css плагина «Обсерватория» (lifeos-chat), с заглушкой obsidian.
+     Данные и конфиг выдуманные. Открыть файлом в браузере; #dark, #phone, #finance в адресе — тема, узкий экран, деньги.
+     Снимок без окна: chrome --headless=new --window-size=1200,1500 --screenshot=out.png file://…/prototype.html -->
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { margin: 0; background: #fbfbfa; }
+  body.theme-dark { background: #121316; }
+  .page { max-width: 1120px; margin: 0 auto; padding: 28px 16px 60px; }
+  .proto { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 6px; font: 12px ui-monospace, monospace; z-index: 9; }
+  .proto button { border: 1px solid #ccc; background: #fff; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  /* как тема Obsidian стилизует ползунки сама — прототип обязан выдержать это, как и настоящий пульт */
+  input[type='range'] { -webkit-appearance: none; background-color: #ddd; border-radius: 3px; height: 3px; width: 170px; padding: 0 8px; }
+  input[type='range']::-webkit-slider-runnable-track { height: 3px; background: #ddd; }
+  input[type='range']::-webkit-slider-thumb { margin-top: 6px; -webkit-appearance: none; width: 32px; height: 18px; border-radius: 9px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  #log { position: fixed; left: 12px; bottom: 12px; font: 12px ui-monospace, monospace; color: #6b6f76; }
+</style>
+<script>
+  // заглушка модуля obsidian: main.js берёт из него классы и moment, но отрисовке пульта они не нужны
+  class Stub {}
+  const obsidianStub = { Plugin: Stub, PluginSettingTab: Stub, Modal: Stub, Setting: Stub, Notice: Stub, MarkdownView: Stub,
+    Platform: {}, requestUrl() {}, moment: () => ({ format: () => "" }), getAllTags() {}, arrayBufferToBase64() {}, base64ToArrayBuffer() {} };
+  window.require = (n) => obsidianStub;
+  window.module = { exports: {} };
+</script>
+<script src="main.js"></script>
+</head>
+<body>
+<div class="page"><div id="dash"></div></div>
+<div id="log"></div>
+<div class="proto">
+  <button onclick="document.body.classList.toggle('theme-dark')">тема</button>
+  <button onclick="document.querySelector('.page').style.maxWidth = document.querySelector('.page').style.maxWidth === '390px' ? '1120px' : '390px'">телефон</button>
+</div>
+<script>
+  const today = new Date(); today.setHours(12);
+  const day = (n) => isoDay(new Date(today.getTime() + n * 86400e3));
+  const T = (text, due, o) => Object.assign({ text, due, done: false, priority: null, tags: ["lifeos"], path: "tasks/backlog" }, o || {});
+  const tasks = [
+    T("Сдать клиенту обновлённый макет главной", day(0), { priority: "high", tags: ["tails"] }),
+    T("Оплатить сервер", day(-1), { tags: ["tails"] }),
+    T("Проверить пульт на телефоне после синка", day(0)),
+    T("Созвон с юристами: список документов", day(2), { tags: ["tails"] }),
+    T("Написать пост про чат в заметке", day(4), { tags: ["threads"] }),
+    T("Подать заявление", null, { priority: "high", tags: ["tails"] }),
+    T("Решить, куда принимать платежи лаборатории", null, { priority: "high", tags: ["tails"] }),
+    T("Прочитать черновик статьи", day(-3), { done: true, doneDate: day(-2) }),
+  ];
+  const days = {};
+  const at = (d) => (days[d] = days[d] || {});
+  for (const n of [-6, -5, -3, -2, -1, 0]) at(day(n)).journal = "journal/" + day(n);
+  for (const t of tasks) { if (t.due) (at(t.due).due = at(t.due).due || []).push(t); if (t.doneDate) (at(t.doneDate).done = at(t.doneDate).done || []).push(t); }
+  at(day(-2)).chats = ["chat/" + day(-2) + " Время как функция — мак.md", "chat/" + day(-2) + " Пост в Threads — мак.md"];
+  at(day(4)).money = [{ title: "Праздник", amount: 5000, path: "finance/Обзор" }];
+
+  const series = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+  const data = {
+    today: day(0),
+    tasks, days,
+    deepseekKey: true,
+    deepseek: { at: Math.floor(Date.now() / 1000) - 20 * 60, available: true,
+      infos: [{ currency: "USD", total_balance: "4.37", granted_balance: "0.00", topped_up_balance: "4.37" }] },
+    finance: {
+      source: "finance/Обзор", since: "01.09.2026", asOf: day(0).slice(8) + "." + day(0).slice(5, 7), total: 412000,
+      accounts: [{ name: "Наличные", amount: 300000 }, { name: "Карта 1", amount: 100000 }, { name: "Карта 2", amount: 12000 }],
+      fixedTotal: 18000, spendTotal: 64000,
+      categories: [{ name: "Коммуналка", sum: 22000, ops: 2 }, { name: "Продукты", sum: 19000, ops: 20 }, { name: "Подписки", sum: 6000, ops: 5 }, { name: "Транспорт", sum: 2000, ops: 6 }],
+      fixed: [{ name: "Коммуналка", amount: 9000 }, { name: "Связь", amount: 2500 }, { name: "Интернет", amount: 600 }],
+      oneoff: [{ when: "10.10", what: "Праздник", amount: 5000, date: day(4) }],
+      start: 412000,
+      months: ["октябрь", "ноябрь", "декабрь", "январь", "февраль", "март", "апрель", "май"].map((name, i) => ({ name, out: i === 0 ? 110000 : i === 7 ? 55000 : 62000 })),
+    },
+    server: {
+      collected: Math.floor(Date.now() / 1000) - 3 * 3600, errors: {},
+      host: { name: "demo", cpus: 1, uptime_s: 20 * 86400, load: [0.1, 0.1, 0.05], mem_total: 2e9, mem_avail: 1.2e9, disk_total: 15e9, disk_free: 9e9, swap_total: 0, swap_free: 0 },
+      units: Object.fromEntries(["shop-api", "shop-worker", "game", "game-staging", "helper", "stats", "nginx", "postgresql"].map((n) => [n, { state: "active", sub: "running" }])),
+      certs: { "shop.example.ru": 70, "game.example.ru": 44 },
+      shop: { users: 12, orders: { d1: 6, d7: 41, prev7: 36, d30: 160 }, buyers: { d1: 2, d7: 3, prev7: 3, d30: 6 },
+        days: series(14, (i) => ({ d: day(i - 13), orders: [3, 5, 0, 7, 4, 6, 2, 8, 5, 0, 6, 7, 9, 6][i], buyers: [1, 2, 0, 2, 1, 2, 1, 3, 2, 0, 2, 2, 3, 2][i] })) },
+      game: { players: { d1: 2, d7: 18, prev7: 9, d30: 30, days: [0, 0, 1, 0, 3, 5, 0, 1, 2, 4, 3, 6, 1, 2] } },
+      helper: { d1: 1, d7: 4, prev7: 2, d30: 9, days: [0, 1, 0, 0, 2, 0, 0, 1, 0, 1, 0, 1, 1, 1] },
+    },
+  };
+  const log = (s) => { document.getElementById("log").textContent = s; };
+  const act = {
+    open: (p) => log("открыть: " + p), openToday: () => log("сегодняшняя заметка"), openDay: (d) => log("день: " + d), newChat: () => log("новый чат"),
+    sync: () => log("синк"), newNote: () => log("новая заметка"), refreshServer: () => new Promise((r) => setTimeout(() => { log("сервер обновлён"); r(); }, 600)),
+    refreshDeepseek: () => new Promise((r) => setTimeout(() => { log("баланс DeepSeek обновлён"); r(); }, 600)),
+    toggleTask: (t, on) => { t.done = on; log((on ? "сделано: " : "вернул: ") + t.text); },
+  };
+  // то, что у настоящего хранилища лежит в lifeos.yaml
+  setConfig(`finance_view: finance/Обзор
+site_host: example.ru
+site_links: [Вебмастер = https://webmaster.yandex.ru, Метрика = https://metrika.yandex.ru]
+server_quiet_units: [game-staging]
+apps: [shop, game, helper]
+app_shop: [Магазин, Магазин, shop.example.ru, заказы = orders / days.orders, покупатели = buyers / days.buyers]
+app_game: [Игра, Игра, game.example.ru, партии = players]
+app_helper: [Помощник, Помощник, help.example.ru, вопросы = .]`);
+  if (location.hash === "#dark") document.body.classList.add("theme-dark");
+  if (location.hash === "#phone") document.querySelector(".page").style.maxWidth = "390px";
+  if (location.hash === "#finance") renderFinance(document.getElementById("dash"), data.finance, act);
+  else renderDashboard(document.getElementById("dash"), data, act);
+</script>
+</body>
+</html>

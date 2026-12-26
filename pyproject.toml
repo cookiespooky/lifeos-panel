@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lifeos-panel"
+version = "0.3.12"
+description = "Optional Life OS panel, chat server and service supervisor"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6", "cryptography>=42"]
+
+[project.scripts]
+lifeos-panel = "lifeos_panel.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lifeos_panel = ["shell/**/*", "shell/*.sh", "server/*.md", "server/*.sh", "obsidian_plugin/*", "remote/*", "docs/**/*.md", "skills/**/*.md", "THIRD_PARTY.md"]
+
+[project.optional-dependencies]
+pair = ["qrcode>=8,<9"]

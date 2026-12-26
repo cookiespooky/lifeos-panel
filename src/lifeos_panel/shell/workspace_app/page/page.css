@@ -1,0 +1,193 @@
+/* Страницы, заметки и «Хранилище» на порту страниц. Только токены Life OS (tokens.css). */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--t-body)/1.55 var(--font)}
+.page{max-width:var(--page);margin:0 auto;padding:16px var(--gutter) 48px}
+a{color:var(--accent)}
+.wl{color:var(--accent);text-decoration:none;cursor:pointer;border-bottom:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.wl:hover{border-bottom-color:var(--accent)}
+.lifeos-dash a{color:inherit;text-decoration:none}   /* ссылки карточек пульта — как в Obsidian, без подчёркивания */
+.lifeos-dash a:hover{color:var(--accent)}
+.ws-empty{color:var(--ink-3);font-size:var(--t-small)}
+
+/* блоки представлений идут сеткой; дашборд и wide — на всю ширину */
+.blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;margin:12px 0 20px;align-items:start}
+.block .lifeos-dash{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card h3{margin:0 0 8px;font:500 var(--t-label)/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:var(--track-label);color:var(--ink-2)}
+.block-error{border-color:var(--neg);color:var(--ink-2)}
+.block-error b{color:var(--neg)}
+ul.notes{list-style:none;margin:0;padding:0}
+ul.notes li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+ul.notes li:first-child{border-top:0}
+ul.notes small{color:var(--ink-3);font:var(--t-label) var(--font-mono);flex:none}
+
+.problems{background:var(--surface);border:1px solid var(--line-2);border-left:3px solid var(--neg);border-radius:var(--radius);padding:8px 14px;margin:0 0 12px;font-size:var(--t-small)}
+.problems summary{cursor:pointer;color:var(--ink-2)}
+.problems ul{margin:8px 0 0;padding-left:18px}
+.problems.is-bad{color:var(--neg)}
+
+/* Markdown */
+.md h1{font-size:var(--t-title);line-height:1.2;margin:.2em 0 .5em;letter-spacing:-.02em}
+.md h2{font-size:20px;margin:1.4em 0 .4em}
+.md h3{font-size:17px;margin:1.2em 0 .3em}
+.md p{margin:.5em 0}
+.md ul{margin:.4em 0;padding-left:1.2em}
+.md li.task{list-style:none;margin-left:-1.2em}
+.md li .box{display:inline-flex;width:15px;height:15px;border:1px solid var(--line-2);border-radius:4px;margin-right:8px;align-items:center;justify-content:center;font-size:11px;vertical-align:-2px;color:var(--accent)}
+.md li.is-done{color:var(--ink-3);text-decoration:line-through}
+.md code,pre{font-family:var(--font-mono);font-size:.88em}
+.md code{background:var(--surface);border-radius:4px;padding:0 3px}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto}
+pre code{background:none;padding:0}
+blockquote{margin:.6em 0;padding:0 0 0 12px;border-left:3px solid var(--line-2);color:var(--ink-2)}
+.callout{margin:.8em 0;padding:8px 14px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid var(--line)}
+.callout-title{font:500 var(--t-label)/1.6 var(--font-mono);text-transform:uppercase;letter-spacing:var(--track-label);color:var(--ink-2)}
+.table{overflow-x:auto}
+table{border-collapse:collapse;font-size:var(--t-small);margin:.6em 0}
+th,td{border-bottom:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+th{color:var(--ink-2);font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}
+
+/* заметка и «Хранилище» */
+.path{color:var(--ink-3);font:var(--t-label) var(--font-mono);margin:0 0 8px;overflow-wrap:anywhere}
+.path .edit{text-decoration:none;font:var(--t-label) var(--font);margin-left:8px;padding:2px 10px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface);color:var(--ink);cursor:pointer}
+.path .edit:hover{border-color:var(--accent)}
+.fm{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;font-size:var(--t-small);margin:0 0 14px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.fm dt{color:var(--ink-3);font-family:var(--font-mono)}
+.fm dd{margin:0;overflow-wrap:anywhere}
+.fm-list{margin:0;padding-left:1.1em}
+.fm-list li{margin:0}
+.fm-sub{margin:2px 0 2px 0;padding:4px 0 4px 12px;background:none;border:0;border-left:2px solid var(--line);border-radius:0}
+.fm-none{color:var(--ink-3)}
+.fm-bad{color:var(--neg);font-size:var(--t-small);margin:0 0 8px}
+.links{margin:28px 0 0;padding:12px 0 0 16px;border-top:1px solid var(--line);font-size:var(--t-small)}   /* связи — внизу, с отступом */
+.links h2{font-size:var(--t-small);color:var(--ink-3);margin:0 0 6px;font-weight:600}
+.links h3{font-size:var(--t-label);color:var(--ink-3);margin:10px 0 4px;font-weight:500}
+.links ul{margin:0;padding-left:1.1em}
+.raw{max-width:100%;border-radius:var(--radius)}
+embed.raw{width:100%;height:80vh}
+.filter{width:100%;font:inherit;padding:8px 12px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface);color:var(--ink);margin:0 0 8px}
+.page > h3{margin:16px 0 6px;font:500 var(--t-label)/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:var(--track-label);color:var(--ink-3)}
+.tree{list-style:none;margin:0;padding-left:0}
+.tree ul{list-style:none;padding-left:16px;margin:0}
+.tree li{padding:2px 0}
+.tree summary{cursor:pointer}
+.tree small{color:var(--ink-3);font:var(--t-label) var(--font-mono)}
+.tree .file{border-bottom:0}
+
+/* дело компании (представление model): плитки цифр, тревоги, доска сделок */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr));gap:10px;margin:4px 0 14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+.tile small{display:block;color:var(--ink-3);font:var(--t-label)/1.4 var(--font-mono)}
+.tile b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:12px;align-items:start}
+/* .blocks и .alerts без пустот, как в Pinterest: page.js ставит .packed и каждой карточке — столько строк по 1px,
+   какой она высоты; отступ между карточками по вертикали — тот же gap, он прибавлен к высоте */
+.packed{grid-auto-rows:1px;row-gap:0}
+.alert.t-critical{border-left:3px solid var(--neg)}
+.login-new ul.notes li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.login-new li > a{flex:1;min-width:200px;cursor:pointer}
+.login-new .row{display:flex;gap:6px}
+.login-new button{padding:3px 12px;font-size:var(--t-label)}
+.block.v-logins[hidden]{display:none}
+.alert h3 small,.col h3 small{color:var(--ink-3)}
+.alert ul.notes li{display:block}
+.alert ul.notes small{display:block;margin-top:2px}
+.is-late{color:var(--neg)}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{flex:0 0 240px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+.col.is-closed{opacity:.7}
+.col h3{margin:0 0 6px;font:500 var(--t-label)/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:var(--track-label);color:var(--ink-2)}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.col li:first-child{border-top:0}
+.col li small{display:block;color:var(--ink-3);font-size:var(--t-label)}
+.col li .marks{display:block;color:var(--neg);font-size:var(--t-label)}
+
+/* полоска «данные от … · обновляю…» над страницей из копии (page.js, stale) */
+.ws-stale{position:sticky;top:0;z-index:5;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--ink-3);font-size:var(--t-small)}
+.ws-digest{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--ink-2);font-size:var(--t-small)}
+.ws-pull{display:flex;align-items:flex-end;justify-content:center;gap:8px;overflow:hidden;padding-bottom:8px;color:var(--ink-3);font-size:var(--t-small)}
+.ws-pull .ws-arrow{display:inline-block;transition:transform .15s}
+.ws-pull.is-ready{color:var(--ink-2)}
+.ws-pull.is-ready .ws-arrow{transform:rotate(180deg)}
+.ws-spin{flex:none;width:12px;height:12px;border:2px solid var(--line-2);border-top-color:var(--ink-2);border-radius:50%;animation:ws-spin .8s linear infinite}
+@keyframes ws-spin{to{transform:rotate(360deg)}}
+/* карточка берёт свежие данные: прежние остаются на месте, в углу — спиннер */
+.block{position:relative}
+.block.is-loading::after{content:"";position:absolute;top:10px;right:10px;width:10px;height:10px;border:2px solid var(--line-2);border-top-color:var(--ink-3);border-radius:50%;animation:ws-spin .8s linear infinite;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.ws-spin,.block.is-loading::after{animation-duration:2.4s}}
+.ws-stale button{font:inherit;color:var(--accent, var(--ink));background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+/* строка связи с пультом в карточке «Сервер» (page.js, workspace-link) */
+.ws-link{display:flex;align-items:baseline;gap:8px;margin:2px 0 10px;color:var(--ink-3);font-size:var(--t-small)}
+.ws-link .ws-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink-3);transform:translateY(-1px)}
+.ws-link.is-ok .ws-dot{background:var(--pos, #3a9a5b)}
+.ws-link.is-bad{color:var(--ink)}
+.ws-link.is-bad .ws-dot{background:var(--neg, #c94a3a)}
+
+
+/* карточка задачи (решение 10.11): поверх страницы; на телефоне — лист снизу */
+.task-pop{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 28%,transparent);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px 16px;overflow-y:auto}
+.task-sheet{width:min(560px,100%);box-shadow:0 12px 40px color-mix(in srgb,var(--ink) 18%,transparent)}
+.task-head{display:flex;gap:10px;align-items:flex-start}
+.task-head h2{flex:1;margin:0;font-size:17px;line-height:1.35;font-weight:600}
+.task-check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--accent)}
+.task-x{border:0;background:none;color:var(--ink-3);font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+.task-fields{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:14px 0 4px;align-items:center}
+.task-fields dt{color:var(--ink-3);font:var(--t-label) var(--font-mono);text-transform:uppercase;letter-spacing:var(--track-label)}
+.task-fields dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.task-fields input,.task-fields select,.task-foot button,.task-fields button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:4px 8px}
+.task-fields input[name=time]{width:12em;max-width:100%}
+.task-fields button,.task-foot button{cursor:pointer}
+.task-note{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.task-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.task-say{color:var(--ink-3)}
+.task-say.is-bad{color:var(--neg)}
+@media (max-width:600px){.task-pop{align-items:flex-end;padding:0}.task-sheet{border-radius:var(--radius) var(--radius) 0 0;max-height:88vh;overflow-y:auto}}
+.wl.embed{display:block;border:0;margin:6px 0}
+.wl.embed img{max-width:100%;max-height:480px;border-radius:var(--radius);border:1px solid var(--line)}
+
+/* «Соцсети»: карточки сетей и контент-план */
+.sp-h{font-size:var(--t-title);margin:.2em 0 .4em;letter-spacing:-.02em}
+.sp-net header,.sp-post header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sp-net header h3{flex:1;margin:0}
+.sp-st{font:var(--t-label)/1.4 var(--font-mono);color:var(--ink-3)}
+.sp-st.ok{color:var(--accent)}
+.sp-st.no,.no{color:var(--neg)}
+.sp-acc{margin:2px 0 8px;color:var(--ink-2);font:var(--t-small) var(--font-mono)}
+.sp-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
+.sp-nums div{background:var(--bg);border-radius:8px;padding:6px 10px}
+.sp-nums dt{color:var(--ink-3);font-size:var(--t-label)}
+.sp-nums dd{margin:0;font-size:18px;font-weight:600}
+.sp-net h4,.sp-post h4{margin:12px 0 4px;font-size:var(--t-small);color:var(--ink-2)}
+.sp-posts{list-style:none;margin:0;padding:0;font-size:var(--t-small)}
+.sp-posts li{padding:5px 0;border-top:1px solid var(--line)}
+.sp-posts li:first-child{border-top:0}
+.sp-posts small{color:var(--ink-3);font-family:var(--font-mono)}
+.sp-stats{color:var(--ink-3);white-space:nowrap}
+.sp-bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:10px 0 14px}
+.sp-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.sp-tabs button,.sp-bar > button,.sp-post footer button{font:var(--t-small) var(--font);padding:4px 12px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.sp-tabs button.is-on{border-color:var(--accent);color:var(--accent)}
+.sp-tabs small{color:var(--ink-3)}
+.sp-list{display:flex;flex-direction:column;gap:12px}
+.sp-post header small{color:var(--ink-3);font:var(--t-label) var(--font-mono)}
+.sp-body{margin:8px 0;font-size:var(--t-small);white-space:normal;overflow-wrap:anywhere;max-height:14em;overflow:auto}
+.sp-nets{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:var(--t-small)}
+.sp-box{display:inline-flex;gap:5px;align-items:center;padding:3px 10px;border:1px solid var(--line);border-radius:999px}
+.sp-box.is-on{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.sp-box small{color:var(--ink-3);font-family:var(--font-mono)}
+.sp-box small.no{color:var(--neg)}
+.sp-probs{margin:8px 0 0;padding-left:18px;color:var(--neg);font-size:var(--t-small)}
+.sp-post footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.sp-when{display:flex;gap:6px;align-items:center;font-size:var(--t-small);color:var(--ink-3)}
+.sp-when input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:3px 6px}
+.sp-say{color:var(--ink-3)}
+
+.ws-loader{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);font:500 14px/1.4 var(--font);padding:24px 12px}
+.ws-loader:not(.load-failed)::before{content:"";width:16px;height:16px;border:2px solid var(--line-2);border-top-color:var(--accent);border-radius:50%;animation:ws-turn .8s linear infinite}
+@keyframes ws-turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ws-loader::before,.block.is-loading::after{animation:none!important}}
+
+.page>.ws-loader:only-child{min-height:calc(100vh - 64px)}
+.block>.ws-loader{min-height:100px}

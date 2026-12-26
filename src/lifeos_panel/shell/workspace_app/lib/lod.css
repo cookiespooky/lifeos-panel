@@ -1,0 +1,26 @@
+/* Карточки пульта Obsidian (styles.css плагина, классы lod-*) на токенах Life OS. Тему меняют токены
+   (prefers-color-scheme или data-theme), поэтому класс theme-dark странице не ставится и тёмные цвета плагина не включаются. */
+.lifeos-dash {
+  --lod-surface: var(--surface);
+  --lod-sunk: var(--bg);
+  --lod-ink: var(--ink);
+  --lod-ink-2: var(--ink-2);
+  --lod-muted: var(--ink-3);
+  --lod-faint: color-mix(in srgb, var(--ink) 40%, var(--bg));
+  --lod-line: var(--line);
+  --lod-line-2: var(--line-2);
+  --lod-accent: var(--accent);
+  --lod-accent-soft: var(--accent-soft);
+  --lod-neg: var(--neg);
+  --lod-ok: var(--ok);
+  --lod-warn: #B7832A;   /* «внимание» у жизненных показателей; в токенах Life OS своего нет */
+  --lod-font: var(--font);
+  --lod-mono: var(--font-mono);
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--t-body)/1.5 var(--font); }
+.page { max-width: var(--page); margin: 0 auto; padding: 20px var(--gutter) 48px; }
+.ws-empty { color: var(--ink-3); font-size: var(--t-small); }
+.ws-toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100vw - 32px);
+  background: var(--ink); color: var(--bg); border-radius: var(--radius); padding: 10px 14px; font-size: var(--t-small);
+  opacity: 0; transition: opacity .2s; pointer-events: none; }
+.ws-toast.is-on { opacity: 1; }

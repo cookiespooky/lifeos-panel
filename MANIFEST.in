@@ -1,0 +1,10 @@
+include README.md
+include LICENSE
+include THIRD_PARTY.md
+include public_check.py
+recursive-include fixtures *.py *.js
+recursive-include src/lifeos_panel *
+global-exclude *.pyc
+global-exclude __pycache__
+include check.py
+include CHANGELOG.md

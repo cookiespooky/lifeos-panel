@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#F5F6F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2128" media="(prefers-color-scheme: dark)">
+<title>Life OS</title>
+<link rel="manifest" href="/app/manifest.webmanifest?icon=lifeos">
+<link rel="icon" href="/app/icons/icon.svg?icon=lifeos" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/app/icons/apple-touch-icon.png?icon=lifeos">
+<link rel="stylesheet" href="/app/tokens.css">
+<script src="/app/theme.js"></script>
+<link rel="stylesheet" href="/app/shell.css">
+</head>
+<body>
+<div id="boot-wait" class="ws-loader" role="status">Загрузка…</div>
+<header id="topbar">
+  <button id="burger" class="icon-btn" type="button" aria-label="Меню" title="Меню"></button>
+  <span id="top-title"></span>
+  <button id="top-digest" class="icon-btn" type="button" hidden aria-label="Дайджест идёт"><span class="spin" aria-hidden="true"></span></button>
+  <button id="top-hub" class="hub-chip" type="button" hidden></button>
+  <button id="chat-toggle" class="icon-btn" type="button" aria-label="Чат" title="Чат"></button>
+</header>
+<div id="scrim" aria-hidden="true"></div>
+<nav id="menu" aria-label="Страницы">
+  <button id="fold" class="icon-btn" type="button" aria-label="Свернуть меню" title="Свернуть меню"></button>
+  <div id="items" class="nav"></div>
+  <div id="menu-foot" class="nav"></div>
+</nav>
+<main id="main">
+  <div id="tabs" role="tablist" aria-label="Открытое"></div>
+  <div id="stage">
+    <p class="stage-empty" hidden>Откройте страницу или заметку в меню слева</p>
+    <div id="settings" class="settings" hidden>
+      <nav class="set-nav" role="tablist" aria-label="Разделы настроек">
+        <button type="button" role="tab" data-tab="set-start">При входе</button><button type="button" role="tab" data-tab="set-theme">Вид</button><button type="button" role="tab" data-tab="set-digest">Дайджест</button><button type="button" role="tab" data-tab="set-integrations">Интеграции</button><button type="button" role="tab" data-tab="set-site">Сайт</button><button type="button" role="tab" data-tab="set-models">Модели</button><button type="button" role="tab" data-tab="set-automation">Автоматизация</button><button type="button" role="tab" data-tab="set-versions">Версии</button><button type="button" role="tab" data-tab="set-logins">Входы</button>
+      </nav>
+      <section id="set-start" role="tabpanel">
+        <h2>Что открывать при входе</h2>
+        <form id="start-form" class="checks">
+          <label><input type="radio" name="start" value="today">Сегодня</label>
+          <label><input type="radio" name="start" value="chat">Чат с моделью</label>
+          <label><input type="radio" name="start" value="note">Новая заметка</label>
+        </form>
+        <p class="hint">Одно на все устройства — и на Маке, и на телефоне. Новая заметка ложится во входящие без разбора; разберёт её дайджест.</p>
+      </section>
+      <section id="set-theme" role="tabpanel">
+        <h2>Тема</h2>
+        <form id="theme-form" class="checks">
+          <label><input type="radio" name="theme" value="auto">Как в системе</label>
+          <label><input type="radio" name="theme" value="light">Светлая</label>
+          <label><input type="radio" name="theme" value="dark">Тёмная</label>
+        </form>
+        <p class="hint">Одна на все устройства — для оболочки и всех страниц. «Как в системе» следует за светлым и тёмным режимом Мака или телефона.</p>
+        <h3>Копия на этом устройстве</h3>
+        <p class="hint">Если пульт завис на загрузке или показывает устаревший вид, очистите офлайн-копии и откройте его заново. Заметки, серверные данные и отправка заметок не затрагиваются.</p>
+        <button type="button" id="clear-cache">Очистить кэш этого устройства</button>
+      </section>
+      <section id="set-digest" role="tabpanel">
+        <h2>Дайджест по расписанию</h2>
+        <form id="schedule">
+          <label class="row">Дайджест <select name="every"></select></label>
+          <label class="row">с <input name="from" type="number" min="0" max="23" inputmode="numeric"> до
+            <input name="to" type="number" min="1" max="24" inputmode="numeric"> ч</label>
+          <fieldset><legend>Разделы</legend><div class="checks" id="schedule-sections"></div></fieldset>
+          <p class="hint">Каждый прогон — отдельный разговор: ваш текущий от него не теплеет, и каждый прогон тратит лимит подписки.</p>
+          <p class="hint" id="schedule-last"></p>
+          <div class="row"><button type="submit">Сохранить</button><button type="button" id="schedule-now">Запустить сейчас</button></div>
+        </form>
+      </section>
+      <section id="set-integrations" role="tabpanel">
+        <h2>Интеграции</h2>
+        <p class="hint" id="integrations-where"></p>
+        <div id="integrations" class="integ-list" data-tab="integrations"></div>
+      </section>
+      <section id="set-site" role="tabpanel">
+        <h2>Сайт</h2>
+        <p class="hint">Адрес, счётчик и ссылки сайта — для карточки «Сайт» и метрик в сводке; ниже — ключи его метрик и снимка сервера.</p>
+        <div class="integ-list" data-tab="site"></div>
+      </section>
+      <section id="set-models" role="tabpanel">
+        <h2>Модели</h2>
+        <h3>Провайдер чата</h3>
+        <p class="hint">Выбирается для новых разговоров. Уже начатый разговор остаётся у своего провайдера.</p>
+        <form id="provider-menu" class="model-menu"></form>
+        <div id="provider-settings"></div>
+        <h3 id="model-menu-heading">Меню моделей в чате</h3>
+        <p class="hint">Какие модели Claude видны в меню чата и в каком порядке; «по умолчанию» — модель, которую чат берёт, если в меню ничего не выбрано. Убранная из меню выбранная модель сменится на «по умолчанию».</p>
+        <form id="model-menu" class="model-menu"></form>
+        <div class="integ-list" data-tab="models"></div>
+      </section>
+      <section id="set-automation" role="tabpanel">
+        <h2>Повторяющиеся действия</h2>
+        <p class="hint">Пульт локально считает завершённые ходы модели. Не сохраняются текст переписки, ответы, имена заметок, пути или аргументы команд. Кандидат — только подсказка: он ничего не запускает и не меняет.</p>
+        <p class="hint" id="automation-summary"></p>
+        <ol id="automation-candidates"></ol>
+        <h3>Повторяющиеся цепочки</h3>
+        <ol id="automation-patterns"></ol>
+        <h3>Расход по провайдерам</h3>
+        <ul id="automation-providers"></ul>
+      </section>
+      <section id="set-versions" role="tabpanel">
+        <h2>Версии страниц</h2>
+        <p class="hint">Каждый ход модели, изменивший страницы, — версия. Вернуть — новая версия со старым содержимым; нынешнее остаётся в истории.</p>
+        <ol id="versions"></ol>
+      </section>
+      <section id="set-logins" role="tabpanel">
+        <h2>Входы</h2>
+        <p class="hint" id="logins-where"></p>
+        <div id="logins"></div>
+        <h3>Уведомления о новых входах</h3>
+        <div id="push-box"></div>
+      </section>
+    </div>
+  </div>
+</main>
+  <aside class="pane chat" id="chat" data-key="chat" aria-label="Чат">
+    <div class="grip grip-left" aria-hidden="true"></div>
+    <header class="pane-head chat-head">
+      <button id="chat-fold" class="icon-btn" type="button" aria-label="Свернуть чат" title="Свернуть чат"></button>
+      <span id="session-title"></span>
+      <button id="digest" class="icon-btn" type="button" aria-label="Дайджест" title="Дайджест"></button>
+      <details class="pop" id="sessions-box">
+        <summary class="icon-btn" aria-label="Разговоры" title="Разговоры"></summary>
+        <ol class="pop-body" id="sessions"></ol>
+      </details>
+      <button id="new" class="icon-btn" type="button" aria-label="Новый разговор" title="Новый разговор"></button>
+    </header>
+    <div id="log" aria-live="polite"></div>
+    <form id="composer">
+      <button id="to-bottom" class="icon-btn" type="button" aria-label="В самый низ" title="В самый низ" hidden></button>
+      <div id="attached"></div>
+      <div class="line">
+        <textarea id="input" rows="1" placeholder="Сообщение для Codex" autocomplete="off"></textarea>
+        <button id="send" class="icon-btn send" type="submit" aria-label="Отправить" title="Отправить"></button>
+        <button id="stop" class="icon-btn send" type="button" aria-label="Остановить" title="Остановить" hidden></button>
+      </div>
+      <div class="bar">
+        <button id="attach" class="icon-btn" type="button" aria-label="Прикрепить файл" title="Прикрепить файл"></button>
+        <input id="file" type="file" multiple hidden>
+        <details class="pop up pick" id="model-box">
+          <summary id="model-label" aria-label="Модель" title="Модель"></summary>
+          <div class="pop-body menu" id="model"></div>
+        </details>
+        <details class="pop up pick" id="perm-box">
+          <summary id="perm-label" aria-label="Действия модели" title="Действия модели: сама или с вашего подтверждения"></summary>
+          <div class="pop-body menu" id="perm"></div>
+        </details>
+        <details class="pop up" id="limit-box">
+          <summary class="icon-btn" id="limit-ring" aria-label="Контекст и лимиты" title="Контекст и лимиты"></summary>
+          <div class="pop-body" id="limits"></div>
+        </details>
+        <span class="grow"></span>
+      </div>
+    </form>
+  </aside>
+<button id="chat-open" class="icon-btn" type="button" aria-label="Открыть чат" title="Открыть чат"></button>
+<script src="/app/shell.js"></script>
+</body>
+</html>

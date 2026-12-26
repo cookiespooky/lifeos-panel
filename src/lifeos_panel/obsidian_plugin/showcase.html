@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обсерватория — витрина</title>
+<!-- Витрина для скриншотов: настоящий код пульта (main.js и styles.css плагина) на выдуманных данных.
+     Ни сумм, ни клиентов, ни настоящих цифр приложений — всё ниже придумано. Снимки: projects/life-os/shots/.
+     #dark — тёмная тема, #phone — колонка телефона, #open — календарь развёрнут и на узком экране. -->
+<link rel="stylesheet" href="styles.css">
+<style>
+  html, body { margin: 0; background: #fbfbfa; }
+  body.theme-dark, body.theme-dark html { background: #121316; }
+  .page { max-width: 1180px; margin: 0 auto; padding: 36px 28px 40px; }
+  body.phone .page { max-width: 390px; padding: 22px 14px 28px; }
+</style>
+<script>
+  class Stub {}
+  window.require = () => ({ Plugin: Stub, PluginSettingTab: Stub, Modal: Stub, Setting: Stub, Notice: Stub, MarkdownView: Stub,
+    Platform: {}, requestUrl() {}, moment: () => ({ format: () => "" }), getAllTags() {}, arrayBufferToBase64() {}, base64ToArrayBuffer() {} });
+  window.module = { exports: {} };
+</script>
+<script src="main.js"></script>
+</head>
+<body>
+<div class="page"><div id="dash"></div></div>
+<script>
+  const hash = location.hash;
+  if (hash.includes("dark")) { document.body.classList.add("theme-dark"); document.documentElement.style.background = "#121316"; }
+  if (hash.includes("phone")) document.body.classList.add("phone");
+
+  const data = demoData();
+  const act = { open() {}, openToday() {}, openDay() {}, newChat() {}, newNote() {}, refreshServer: async () => {}, toggleTask: async (t, on) => { t.done = on; } };
+  renderDashboard(document.getElementById("dash"), data, act);
+  if (hash.includes("open")) document.querySelectorAll(".is-folded").forEach((c) => c.classList.remove("is-folded"));
+</script>
+</body>
+</html>

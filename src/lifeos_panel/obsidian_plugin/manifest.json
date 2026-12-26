@@ -1,0 +1,9 @@
+{
+  "id": "lifeos-chat",
+  "name": "Life OS",
+  "version": "0.3.8",
+  "minAppVersion": "1.4.0",
+  "description": "Пульт хранилища и чат с моделью в заметке: задачи, календарь, деньги, сервер и сайт — с телефона без Мака.",
+  "author": "Life OS contributors",
+  "isDesktopOnly": false
+}

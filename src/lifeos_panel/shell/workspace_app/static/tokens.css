@@ -1,0 +1,59 @@
+/* Токены Life OS — те же, что у сайта продукта (lifeos-site/theme/assets/tokens.css): четыре цвета, шрифты, размеры.
+   Оболочка и вкладки берут вид только отсюда (вкладкам — по адресу /lib/tokens.css). Тёмная тема — как тёмная полоса
+   сайта: те же два цвета наоборот; акцент светлее, чтобы читался на тёмном. */
+
+:root {
+  --bg: #F5F6F7;            /* фон страницы */
+  --surface: #FFFFFF;       /* плитки, поля */
+  --ink: #1B2128;           /* текст и заголовки */
+  --accent: #3E5368;        /* наведение, выделение, «сейчас» */
+  --claude: #D97757;        /* модель за работой: звёздочка и перелив статуса в чате */
+  --neg: #B4462A;           /* минус и просрочка — единственный второй цвет, как в пульте Obsidian */
+  --wait: #C2862E;          /* точка статуса заметки: ждёт на телефоне (только в оболочке) */
+  --ok: #4C8A5A;            /* точка статуса заметки: записано на Маке (только в оболочке) */
+
+  --ink-2: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  --ink-3: color-mix(in srgb, var(--ink) 68%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 8%, var(--bg));
+  --line-2: color-mix(in srgb, var(--ink) 22%, var(--bg));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+
+  --font: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --t-title: clamp(22px, 3vw, 30px);
+  --t-body: 15px;
+  --t-small: 14px;
+  --t-label: 12px;
+  --track-label: 0.06em;
+  --page: 1120px;
+  --gutter: 16px;
+  --radius: 12px;
+  --radius-pill: 999px;
+  color-scheme: light;
+}
+
+/* Тёмные токены — два раза: выбранная в настройках оболочки тёмная тема (data-theme на <html>, theme.js) и «как в
+   системе» — пока светлую не выбрали явно. Меняются вместе. */
+:root[data-theme="dark"] {
+  --bg: #1B2128;
+  --surface: color-mix(in srgb, #F5F6F7 5%, #1B2128);
+  --ink: #F5F6F7;
+  --accent: #A9BCCF;
+  --neg: #E08A6E;
+  --wait: #E2AE63;
+  --ok: #8CC39A;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1B2128;
+    --surface: color-mix(in srgb, #F5F6F7 5%, #1B2128);
+    --ink: #F5F6F7;
+    --accent: #A9BCCF;
+    --neg: #E08A6E;
+    --wait: #E2AE63;
+    --ok: #8CC39A;
+    color-scheme: dark;
+  }
+}
