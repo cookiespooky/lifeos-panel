@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory(prefix='panel-public-') as tmp:
  for name in ('obsidian_plugin/manifest.json','shell/workspace_app/page/index.html','docs/agent/workspace.md',
               'remote/panel-tls.sh','shell/workspace_app/static/fonts/Onest-OFL.txt','shell/workspace_app/static/fonts/JetBrainsMono-OFL.txt'):
   assert (PACKAGE/name).is_file(),name
- assert json.loads((PACKAGE/'obsidian_plugin/manifest.json').read_text())['id']=='lifeos-chat'
+ assert json.loads((PACKAGE/'obsidian_plugin/manifest.json').read_text(encoding='utf-8'))['id']=='lifeos-chat'
  target=root/'Vault with spaces Ж'
  prefs=target/'.obsidian/plugins/lifeos-chat/data.json'
  prefs.parent.mkdir(parents=True)
